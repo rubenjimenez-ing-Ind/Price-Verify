@@ -12,8 +12,17 @@
 | P07 Consulta pública | completado | correcto | 23 pasaron | 2026-10-31 |
 | P08 Carrito y aceptación | completado localmente; aceptación Vercel pendiente | correcto | 23 pasaron | 2026-10-31 |
 | P09 Opcionales | completado localmente; faltan cámara real, subida de foto y aceptación Vercel | correcto | 23 pasaron | 2026-10-31 |
+| P10 Fix de sesión y recuperación | completado | correcto | 27 pasaron | 2026-11-14 |
 
 ## Bitácora
+
+### P10 · Fix de sesión y recuperación · 2026-11-14
+
+- Se corrigió la selección de `anonKey` en `src/lib/supabase-config.ts` para priorizar la clave real de Supabase Auth y descartar `sb_publishable_*` cuando ambas están presentes; esto arregla que el login y el restablecimiento fallaran por usar una clave incorrecta.
+- Se robusteció la recuperación de contraseña en `src/app/restablecer-contrasena/page.tsx` para aceptar tokens en hash (`#access_token=...`) o query string (`?token=...`) y manejar errores con `error_description`.
+- Se añadieron pruebas enfocadas en `src/lib/supabase-config.test.ts` y `src/lib/auth/reset-password.test.ts`.
+- Verificación: `npm run build` correcto y `npm test` con 27 pruebas aprobadas.
+
 
 ### Ajuste de acceso tras P09 · 2026-10-31
 

@@ -74,10 +74,18 @@ export async function POST(request: NextRequest) {
 
     return NextResponse.json({ success: true });
   } catch (error) {
+    const isNetworkError =
+      error instanceof TypeError ||
+      (error instanceof Error && 'cause' in error && error.cause instanceof Error);
+
     console.error('Unable to update the password with Supabase Auth.', error);
     return NextResponse.json(
-      { error: 'No se pudo restablecer la contraseña.' },
-      { status: 502 },
+      {
+        error: isNetworkError
+          ? 'No se pudo conectar con el servicio de autenticación. Inténtalo de nuevo más tarde.'
+          : 'No se pudo restablecer la contraseña.',
+      },
+      { status: isNetworkError ? 503 : 502 },
     );
   }
 }

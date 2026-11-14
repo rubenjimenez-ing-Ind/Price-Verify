@@ -73,10 +73,18 @@ export async function POST(request: NextRequest) {
       message: 'Si el correo está registrado, recibirás un enlace para restablecer la contraseña.',
     });
   } catch (error) {
+    const isNetworkError =
+      error instanceof TypeError ||
+      (error instanceof Error && 'cause' in error && error.cause instanceof Error);
+
     console.error('Unable to request a Supabase password recovery email.', error);
     return NextResponse.json(
-      { error: 'No se pudo solicitar el restablecimiento. Inténtalo más tarde.' },
-      { status: 502 },
+      {
+        error: isNetworkError
+          ? 'No se pudo conectar con el servicio de recuperación. Inténtalo de nuevo más tarde.'
+          : 'No se pudo solicitar el restablecimiento. Inténtalo más tarde.',
+      },
+      { status: isNetworkError ? 503 : 502 },
     );
   }
 }

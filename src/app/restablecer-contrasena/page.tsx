@@ -2,6 +2,10 @@
 
 import { useEffect, useState, type FormEvent } from 'react';
 import { useRouter } from 'next/navigation';
+import {
+  obtenerDescripcionErrorRecuperacion,
+  obtenerTokenRecuperacionDesdeUrl,
+} from '@/lib/auth/reset-password';
 
 export default function RestablecerContrasenaPage() {
   const router = useRouter();
@@ -13,18 +17,21 @@ export default function RestablecerContrasenaPage() {
   const [guardando, setGuardando] = useState(false);
 
   useEffect(() => {
-    const parametros = new URLSearchParams(window.location.hash.slice(1));
-    const token = parametros.get('access_token');
-    const tipo = parametros.get('type');
+    const urlActual = window.location.href;
+    const token = obtenerTokenRecuperacionDesdeUrl(urlActual);
+    const tipoDeHash = new URLSearchParams(
+      window.location.hash.startsWith('#') ? window.location.hash.slice(1) : window.location.hash,
+    ).get('type');
 
-    if (token && tipo === 'recovery') {
+    if (token && (tipoDeHash === 'recovery' || !tipoDeHash)) {
       setAccessToken(token);
       setEnlaceListo(true);
-      window.history.replaceState(null, '', window.location.pathname);
+      const cleanUrl = `${window.location.pathname}${window.location.search}`;
+      window.history.replaceState(null, '', cleanUrl);
       return;
     }
 
-    const descripcion = parametros.get('error_description');
+    const descripcion = obtenerDescripcionErrorRecuperacion(urlActual);
     setError(
       descripcion
         ? 'El enlace no es válido o ya venció. Solicita otro.'
