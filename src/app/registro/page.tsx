@@ -1,10 +1,12 @@
 'use client';
 
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { useState, type FormEvent } from 'react';
 import { AutenticacionPriceVerify } from '@/components/AutenticacionPriceVerify';
 
 export default function RegistroPage() {
+  const router = useRouter();
   const [email, setEmail] = useState('');
   const [contrasena, setContrasena] = useState('');
   const [confirmacion, setConfirmacion] = useState('');
@@ -33,17 +35,26 @@ export default function RegistroPage() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email: email.trim(), password: contrasena }),
       });
-      const resultado = (await respuesta.json()) as { message?: string; error?: string };
+      const resultado = (await respuesta.json()) as {
+        accountCreated?: boolean;
+        error?: string;
+      };
 
       if (!respuesta.ok) {
+        if (resultado.accountCreated) {
+          setMensaje(
+            resultado.error ??
+              'La cuenta se creó, pero no se pudo iniciar sesión automáticamente. Ingresa con tus datos.',
+          );
+          return;
+        }
         setError(resultado.error ?? 'No se pudo crear la cuenta. Inténtalo de nuevo.');
         return;
       }
 
-      setMensaje(
-        resultado.message ??
-          'Tu cuenta fue creada y confirmada. Ya puedes iniciar sesión.',
-      );
+      router.replace('/comprar');
+      router.refresh();
+      return;
     } catch {
       setError('No se pudo conectar. Inténtalo de nuevo.');
     } finally {

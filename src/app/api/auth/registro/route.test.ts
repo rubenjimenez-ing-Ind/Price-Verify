@@ -9,6 +9,7 @@ describe('POST /api/auth/registro', () => {
     process.env.NEXT_PUBLIC_SUPABASE_URL = 'https://priceverify-test.supabase.co';
     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY = 'test-anon-key';
     process.env.SUPABASE_SERVICE_ROLE_KEY = 'test-service-role-key';
+    process.env.AUTH_SESSION_SECRET = 'test-secret-with-at-least-32-characters';
     process.env.APP_URL = 'https://priceverify.example';
   });
 
@@ -36,11 +37,18 @@ describe('POST /api/auth/registro', () => {
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
-  it('crea la cuenta confirmada con email normalizado usando la clave administrativa', async () => {
+  it('crea la cuenta, inicia sesión y establece la cookie segura', async () => {
     const fetchMock = vi
       .spyOn(globalThis, 'fetch')
-      .mockResolvedValue(
+      .mockResolvedValueOnce(
         Response.json({ id: 'usuario-de-prueba', email_confirmed_at: '2026-11-27T00:00:00Z' }),
+      )
+      .mockResolvedValueOnce(
+        Response.json({
+          user: { id: 'usuario-de-prueba' },
+          access_token: 'token-de-prueba',
+          expires_in: 3600,
+        }),
       );
 
     const respuesta = await POST(
@@ -65,7 +73,39 @@ describe('POST /api/auth/registro', () => {
       password: 'clave-segura-123',
       email_confirm: true,
     });
-    expect((await respuesta.json()).message).toContain('creada y confirmada');
+
+    const llamadaInicio = fetchMock.mock.calls[1];
+    expect(llamadaInicio).toBeDefined();
+    if (!llamadaInicio) {
+      throw new Error('Supabase Auth no inició la sesión.');
+    }
+    expect(String(llamadaInicio[0])).toBe(
+      'https://priceverify-test.supabase.co/auth/v1/token?grant_type=password',
+    );
+    expect(JSON.parse(String(llamadaInicio[1]?.body))).toEqual({
+      email: 'persona@correo.com',
+      password: 'clave-segura-123',
+    });
+
+    expect(respuesta.status).toBe(201);
+    expect(respuesta.headers.get('set-cookie')).toContain('HttpOnly');
+    expect((await respuesta.json()).success).toBe(true);
+  });
+
+  it('informa si la cuenta se creó pero falló el inicio de sesión automático', async () => {
+    vi.spyOn(globalThis, 'fetch')
+      .mockResolvedValueOnce(Response.json({ id: 'usuario-de-prueba' }))
+      .mockResolvedValueOnce(new Response('falló el inicio de sesión', { status: 503 }));
+
+    const respuesta = await POST(
+      crearSolicitud({ email: 'persona@correo.com', password: 'clave-segura-123' }),
+    );
+
+    expect(respuesta.status).toBe(502);
+    expect(respuesta.headers.get('set-cookie')).toBeNull();
+    const cuerpo = await respuesta.json();
+    expect(cuerpo.accountCreated).toBe(true);
+    expect(cuerpo.error).toContain('La cuenta se creó');
   });
 
   it('propaga el límite de registros sin exponer la respuesta de Supabase', async () => {

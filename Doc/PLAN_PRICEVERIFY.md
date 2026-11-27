@@ -83,8 +83,9 @@ plan funcional de permitir compras anónimas.
   `app_metadata.role=admin` para gestionar productos.
 - **Registro de cliente:** `/registro` permite crear una cuenta de cliente con
   Supabase Auth y la marca como confirmada sin comprobar que la persona controla
-  ese correo; la clave administrativa se usa solo en el servidor. Una cuenta
-  creada públicamente no recibe permisos administrativos.
+  ese correo; inicia su sesión automáticamente después de crearla. La clave
+  administrativa se usa solo en el servidor. Una cuenta creada públicamente no
+  recibe permisos administrativos.
 - `/`, `/comprar/*`, `/api/publico/*` y las rutas de administración exigen una
   sesión válida. Sin sesión, las páginas redirigen a `/login` y las API
   responden 401. El login envía a administradores a `/admin` y a clientes a

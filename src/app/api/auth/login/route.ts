@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { createSessionToken, SESSION_COOKIE_NAME, SESSION_DURATION } from '@/lib/auth-session';
+import { establecerCookieSesion } from '@/lib/auth-session-cookie';
 import { obtenerConfiguracionSupabase } from '@/lib/supabase-config';
 
 export const runtime = 'nodejs';
@@ -90,16 +90,14 @@ export async function POST(request: NextRequest) {
       appMetadata !== null &&
       'role' in appMetadata &&
       appMetadata.role === 'admin';
-    const maxAge = Math.min(SESSION_DURATION, Math.floor(authResult.expires_in));
-    const token = await createSessionToken(authResult.user.id, authResult.access_token, secret, maxAge);
     const response = NextResponse.json({ success: true, isAdmin });
-    response.cookies.set(SESSION_COOKIE_NAME, token, {
-      httpOnly: true,
-      secure: process.env.NODE_ENV === 'production',
-      sameSite: 'lax',
-      path: '/',
-      maxAge,
-    });
+    await establecerCookieSesion(
+      response,
+      authResult.user.id,
+      authResult.access_token,
+      authResult.expires_in,
+      secret,
+    );
 
     return response;
   } catch (error) {

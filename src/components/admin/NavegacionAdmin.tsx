@@ -52,6 +52,12 @@ export function NavegacionAdmin({ correo }: NavegacionAdminProps) {
           >
             Catálogo
           </Link>
+          <Link
+            href="/users"
+            className="admin-topbar__catalog rounded-lg px-3 py-2 text-sm font-semibold hover:bg-white/10 focus-visible:outline focus-visible:outline-2"
+          >
+            Usuarios
+          </Link>
           <Boton
             variante="secundario"
             cargando={cerrando}

@@ -22,8 +22,41 @@
 | P17 Rediseño visual de autenticación | completado | correcto | 27 pasaron | 2026-11-14 |
 | P18 Autorregistro de clientes | completado | correcto | 30 pasaron | 2026-11-27 |
 | P19 Registro sin confirmación por correo | completado | correcto | 30 pasaron | 2026-11-27 |
+| P20 Inicio automático tras registro | completado | correcto | 31 pasaron | 2026-11-27 |
+| P21 Prueba interactiva de registro | completado | no requerido | sesión automática correcta | 2026-11-27 |
+| P22 Acceso a gestión de usuarios desde administración | completado | correcto | 31 pasaron | 2026-11-27 |
 
 ## Bitácora
+
+### P22 · Acceso a gestión de usuarios desde administración · 2026-11-27
+
+- Se añadió el enlace **Usuarios** a la barra del panel administrativo. Abre
+  `/users`, que ya permite consultar cuentas registradas y crear usuarios; sus
+  endpoints verifican el rol administrador.
+- Verificación: build correcto, 31 pruebas aprobadas y `git diff --check`
+  limpio.
+
+### P21 · Prueba interactiva de registro · 2026-11-27
+
+- Se reinició el servidor local tras detectar una carpeta `.next` inconsistente
+  por la ejecución simultánea de desarrollo y build.
+- Se creó una cuenta de prueba en el proyecto Supabase configurado localmente.
+  El formulario completó el registro y la sesión se inició automáticamente;
+  `/comprar`, el perfil y el carrito respondieron correctamente.
+- Se usó un correo de ejemplo reservado y no se guardó la contraseña de prueba
+  en el repositorio ni en esta bitácora.
+
+### P20 · Inicio automático tras registro · 2026-11-27
+
+- Tras crear la cuenta confirmada, PriceVerify inicia sesión con las credenciales
+  ingresadas, crea la cookie HttpOnly existente y redirige al cliente a
+  `/comprar`.
+- El registro y el login comparten la creación de la cookie de sesión. Si se
+  crea la cuenta pero falla el login automático, se informa y se ofrece ingresar
+  manualmente sin intentar recrear la cuenta.
+- Verificación: `npm run build` correcto, `npm test` con 31 pruebas aprobadas,
+  `npm run type-check` correcto y `git diff --check` limpio. No se creó una
+  cuenta real para la prueba.
 
 ### P19 · Registro sin confirmación por correo · 2026-11-27
 

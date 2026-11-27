@@ -136,8 +136,9 @@ el precio congelado.
   estado de confirmación, nunca contraseñas. En despliegues con almacenamiento
   de solo lectura se informa que el archivo no pudo sincronizarse.
 - El cliente puede crear su cuenta desde `/registro`; PriceVerify la marca
-  como confirmada sin comprobar que la persona controla ese correo. También se
-  pueden crear cuentas desde **Authentication → Users** en Supabase.
+  como confirmada sin comprobar que la persona controla ese correo e inicia su
+  sesión automáticamente en `/comprar`. También se pueden crear cuentas desde
+  **Authentication → Users** en Supabase.
 - No hay sincronización con tiendas ni actualización de precios en tiempo real.
 - Los archivos JSON son adecuados para el prototipo, no para escritura
   concurrente en producción.
