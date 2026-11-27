@@ -5,10 +5,12 @@ export async function middleware(request: NextRequest) {
   const pathname = request.nextUrl.pathname;
   if (
     pathname === '/api/auth/login' ||
+    pathname === '/api/auth/registro' ||
     pathname === '/api/auth/recuperar' ||
     pathname === '/api/auth/restablecer' ||
     pathname === '/api/auth/logout' ||
     pathname === '/api/health' ||
+    pathname === '/registro' ||
     pathname === '/recuperar-contrasena' ||
     pathname === '/restablecer-contrasena' ||
     pathname === '/prueba-correo' ||
@@ -21,14 +23,14 @@ export async function middleware(request: NextRequest) {
     request.cookies.get(SESSION_COOKIE_NAME)?.value,
     process.env.AUTH_SESSION_SECRET,
   );
-  const isLoginPage = pathname === '/login';
+  const isAuthPage = pathname === '/login' || pathname === '/registro';
   const isApiRoute = pathname.startsWith('/api/');
 
-  if (isLoginPage && isAuthenticated) {
+  if (isAuthPage && isAuthenticated) {
     return NextResponse.redirect(new URL('/', request.url));
   }
 
-  if (!isLoginPage && !isAuthenticated) {
+  if (!isAuthPage && !isAuthenticated) {
     if (isApiRoute) {
       return NextResponse.json(
         {

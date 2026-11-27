@@ -105,8 +105,8 @@ export function TablaProductos({
   }
 
   return (
-    <div className="space-y-4">
-      <Tarjeta>
+    <div className="admin-catalog space-y-4">
+      <Tarjeta className="admin-filters">
         <form action="/admin" className="grid gap-3 sm:grid-cols-[1fr_auto_auto] sm:items-end">
           <label className="space-y-1.5">
             <span className="block text-sm font-semibold">Buscar por código o nombre</span>
@@ -147,7 +147,7 @@ export function TablaProductos({
         </EstadoVacio>
       ) : (
         <>
-          <div className="hidden overflow-x-auto rounded-2xl border border-pv-border bg-white md:block">
+          <div className="admin-product-table hidden overflow-x-auto rounded-2xl border border-pv-border bg-white md:block">
             <table className="w-full min-w-[900px] text-left text-sm">
               <thead className="bg-slate-50 text-pv-text-soft">
                 <tr>
@@ -175,15 +175,15 @@ export function TablaProductos({
                         ? <Insignia tono="primario">Activo</Insignia>
                         : <Insignia tono="inactivo">Inactivo</Insignia>}
                     </td>
-                    <td className="px-4 py-3">{acciones(producto)}</td>
+                    <td className="admin-product-actions px-4 py-3">{acciones(producto)}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
-          <div className="grid gap-3 md:hidden">
+          <div className="admin-product-cards grid gap-3 md:hidden">
             {productos.map((producto) => (
-              <Tarjeta key={producto.id} className="space-y-3">
+              <Tarjeta key={producto.id} className="admin-product-card space-y-3">
                 {celdas(producto)}
               </Tarjeta>
             ))}

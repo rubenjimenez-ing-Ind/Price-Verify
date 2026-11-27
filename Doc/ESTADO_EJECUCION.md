@@ -13,8 +13,113 @@
 | P08 Carrito y aceptación | completado localmente; aceptación Vercel pendiente | correcto | 23 pasaron | 2026-10-31 |
 | P09 Opcionales | completado localmente; faltan cámara real, subida de foto y aceptación Vercel | correcto | 23 pasaron | 2026-10-31 |
 | P10 Fix de sesión y recuperación | completado | correcto | 27 pasaron | 2026-11-14 |
+| P11 Rediseño visual | completado | correcto | 27 pasaron | 2026-11-14 |
+| P12 Experiencia de compra destacada | completado | correcto | 27 pasaron | 2026-11-14 |
+| P13 Pulido visual de administración | completado | correcto | 27 pasaron | 2026-11-14 |
+| P14 Interacciones visuales y QR | completado | correcto | 27 pasaron | 2026-11-14 |
+| P15 Visibilidad de cerrar sesión | completado | correcto | 27 pasaron | 2026-11-14 |
+| P16 Identidad visual PriceVerify | completado | correcto | 27 pasaron | 2026-11-14 |
+| P17 Rediseño visual de autenticación | completado | correcto | 27 pasaron | 2026-11-14 |
+| P18 Autorregistro de clientes | completado | correcto | 30 pasaron | 2026-11-27 |
+| P19 Registro sin confirmación por correo | completado | correcto | 30 pasaron | 2026-11-27 |
 
 ## Bitácora
+
+### P19 · Registro sin confirmación por correo · 2026-11-27
+
+- PriceVerify ahora crea las cuentas de `/registro` mediante Supabase Auth
+  Admin con `email_confirm: true`; después del registro ya pueden iniciar
+  sesión sin verificar el correo. Esto no comprueba que la persona controle
+  la dirección introducida.
+- La clave de servicio se utiliza solo en el servidor. Las cuentas públicas
+  siguen sin recibir permisos administrativos.
+- Se actualizó el mensaje de registro y la descripción en el plan técnico.
+- Verificación: `npm run build` correcto, `npm test` con 30 pruebas aprobadas,
+  `npm run type-check` correcto y `git diff --check` limpio. No se creó una
+  cuenta real para la prueba.
+
+### P18 · Autorregistro de clientes · 2026-11-27
+
+- Se añadió el botón «Registrarse» al login y una pantalla de autorregistro con
+  validación de correo, contraseña y confirmación de contraseña.
+- El endpoint usa la clave pública de Supabase Auth, solicita confirmación al
+  correo según la configuración del proyecto y no concede rol administrativo.
+  La confirmación devuelve a login con un mensaje para acceder.
+- Se permitió el acceso público solo a `/registro` y `/api/auth/registro`; las
+  demás protecciones del middleware se conservan.
+- Se actualizó el plan técnico para reflejar este cambio de alcance.
+- Verificación: `npm run build` correcto, `npm test` con 30 pruebas aprobadas,
+  `npm run type-check` correcto y `git diff --check` limpio. La prueba interactiva
+  de registro depende del proveedor de correo configurado en Supabase.
+
+### P17 · Rediseño visual de autenticación · 2026-11-14
+
+- Se reemplazó la tarjeta aislada de acceso por una composición adaptable con
+  panel ilustrado de marca, formulario elevado y estados visuales coherentes.
+- Se unificaron las pantallas de inicio de sesión, recuperación y cambio de
+  contraseña. Se conservaron intactos los flujos y validaciones.
+- Verificación: build correcto y 27 pruebas aprobadas.
+
+### P16 · Identidad visual PriceVerify · 2026-11-14
+
+- Se creó un logotipo SVG original que combina bolsa de compra, fruta y etiqueta
+  verificada, y un componente reutilizable para mostrarlo.
+- Se reemplazaron las marcas «PV» y se añadió el logotipo a navegación,
+  administración, acceso, recuperación/restablecimiento, carga y página 404;
+  también se configuró como icono de pestaña del navegador.
+- Verificación: build correcto y 27 pruebas aprobadas.
+
+### P15 · Visibilidad de cerrar sesión · 2026-11-14
+
+- Se eliminó el fondo blanco global aplicado a todos los elementos `nav`, que
+  cubría la navegación del comprador y dejaba invisibles sus enlaces y el botón
+  blanco de cerrar sesión sobre la cabecera verde.
+- La navegación del comprador queda transparente sobre la cabecera y mantiene
+  controles blancos con contraste adecuado. La sesión sigue determinando cuándo
+  aparece el botón.
+- Verificación: build correcto y 27 pruebas aprobadas.
+
+### P14 · Interacciones visuales y QR · 2026-11-14
+
+- Se agregó una guía visual animada al visor QR durante el escaneo y estilos
+  adaptables para cámara y controles.
+- Se añadieron respuestas visuales de hover, pulsación, enfoque y cambio de
+  estado para selección de producto, cantidad, subtotal, total, eliminación de
+  artículos, cierre de carrito, cierre de sesión, login y acciones admin.
+- Se respetan las preferencias del sistema para reducir movimiento. Solo se
+  añadieron clases de presentación y estilos; las acciones y flujos existentes
+  se mantienen intactos.
+- Verificación: build correcto, 27 pruebas aprobadas y `git diff --check` limpio.
+
+### P13 · Pulido visual de administración · 2026-11-14
+
+- Se renovó la cabecera y el encabezado del catálogo admin, se mejoraron filtros,
+  tabla, tarjetas para móvil y formularios de alta/edición, y se ajustó el
+  tratamiento de campos claros en las páginas heredadas de cuenta y usuarios.
+- Los cambios de JSX solo agregan clases, títulos y textos de presentación; no
+  modifican llamadas, validaciones, permisos ni comportamiento.
+- La vista admin requiere sesión, por lo que su comprobación visual en navegador
+  depende de iniciar sesión. Build correcto, tests: 27 aprobados y `git diff
+  --check` limpio.
+
+### P12 · Experiencia de compra destacada · 2026-11-14
+
+- Se hizo más atractiva la página de compra con una portada promocional verde,
+  ilustración decorativa de productos frescos y llamada visual para escanear,
+  además de tratamientos más notorios para búsqueda, resultados y total del
+  carrito.
+- Los cambios de JSX son exclusivamente de presentación; no se alteraron
+  eventos, datos ni reglas de compra.
+- Verificación: `npm run build` correcto y `npm test` con 27 pruebas aprobadas.
+
+### P11 · Rediseño visual · 2026-11-14
+
+- Se actualizó únicamente `src/app/globals.css`: tema claro de supermercado,
+  verde de confianza y tonos naturales, superficies luminosas, mejor contraste
+  en formularios y controles, y un estilo visual unificado para las páginas
+  públicas, administrativas y de acceso.
+- No se modificaron la lógica ni los comportamientos de la aplicación.
+- Verificación: `npm run build` correcto y `npm test` con 27 pruebas aprobadas.
 
 ### P10 · Fix de sesión y recuperación · 2026-11-14
 

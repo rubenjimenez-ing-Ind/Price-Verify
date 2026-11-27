@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { Boton } from '@/components/ui/Boton';
 import { Aviso } from '@/components/ui/Aviso';
+import { MarcaPriceVerify } from '@/components/MarcaPriceVerify';
 
 interface NavegacionAdminProps {
   correo: string;
@@ -30,18 +31,24 @@ export function NavegacionAdmin({ correo }: NavegacionAdminProps) {
   }
 
   return (
-    <header className="bg-pv-primary text-white">
+    <header className="admin-topbar bg-pv-primary text-white">
       <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-4">
-        <div>
-          <Link href="/admin" className="text-lg font-bold focus-visible:outline focus-visible:outline-2">
-            PriceVerify · Administración
-          </Link>
-          <p className="text-sm text-white/85">{correo}</p>
+        <div className="admin-topbar__identity">
+          <span className="admin-topbar__mark">
+            <MarcaPriceVerify tamano={42} alt="" />
+          </span>
+          <div>
+            <span className="admin-topbar__eyebrow">Panel de administración</span>
+            <Link href="/admin" className="admin-topbar__title focus-visible:outline focus-visible:outline-2">
+              PriceVerify
+            </Link>
+            <p className="admin-topbar__email">{correo}</p>
+          </div>
         </div>
-        <nav aria-label="Administración" className="flex items-center gap-2">
+        <nav aria-label="Administración" className="admin-topbar__nav flex items-center gap-2">
           <Link
             href="/admin"
-            className="rounded-lg px-3 py-2 text-sm font-semibold hover:bg-white/10 focus-visible:outline focus-visible:outline-2"
+            className="admin-topbar__catalog rounded-lg px-3 py-2 text-sm font-semibold hover:bg-white/10 focus-visible:outline focus-visible:outline-2"
           >
             Catálogo
           </Link>

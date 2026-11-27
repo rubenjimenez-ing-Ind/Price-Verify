@@ -116,7 +116,7 @@ export function EscanerQR() {
   }
 
   return (
-    <Tarjeta className="mx-auto max-w-2xl space-y-4">
+    <Tarjeta className="qr-card mx-auto max-w-2xl space-y-4">
       <div>
         <p className="text-sm font-bold uppercase tracking-wide text-pv-primary">Compra</p>
         <h1 className="mt-1 text-2xl font-bold">Escanear código</h1>
@@ -125,13 +125,17 @@ export function EscanerQR() {
         </p>
       </div>
       {error && <Aviso tipo="advertencia">{error}</Aviso>}
-      <video
-        ref={videoRef}
-        className="max-h-[60vh] w-full rounded-xl bg-slate-950"
-        muted
-        playsInline
-        aria-label="Vista de la cámara para escanear productos"
-      />
+      <div className={`qr-viewfinder${leyendo ? ' qr-viewfinder--active' : ''}`}>
+        <video
+          ref={videoRef}
+          className="qr-viewfinder__video max-h-[60vh] w-full rounded-xl bg-slate-950"
+          muted
+          playsInline
+          aria-label="Vista de la cámara para escanear productos"
+        />
+        <span className="qr-viewfinder__frame" aria-hidden="true" />
+        {leyendo && <span className="qr-viewfinder__beam" aria-hidden="true" />}
+      </div>
       {leyendo && (
         <div className="space-y-2">
           <p role="status" className="text-sm text-pv-text-soft">Buscando un código…</p>

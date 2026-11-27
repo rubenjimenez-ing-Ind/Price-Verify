@@ -81,6 +81,10 @@ plan funcional de permitir compras anónimas.
   habilita las páginas y API de compra.
 - **Administrador:** inicia sesión con una cuenta cuyo
   `app_metadata.role=admin` para gestionar productos.
+- **Registro de cliente:** `/registro` permite crear una cuenta de cliente con
+  Supabase Auth y la marca como confirmada sin comprobar que la persona controla
+  ese correo; la clave administrativa se usa solo en el servidor. Una cuenta
+  creada públicamente no recibe permisos administrativos.
 - `/`, `/comprar/*`, `/api/publico/*` y las rutas de administración exigen una
   sesión válida. Sin sesión, las páginas redirigen a `/login` y las API
   responden 401. El login envía a administradores a `/admin` y a clientes a
@@ -126,7 +130,7 @@ F5 (eliminar/ajustar) es tan natural en un carrito que se incluye ya en la panta
 
 ### 3.3 Fuera de alcance
 
-Se mantiene la lista del plan funcional: no procesa pagos ni se integra con caja, no gestiona inventario ni stock, no aplica promociones complejas (2x1, combos, descuentos por volumen), no gestiona cuentas de cliente (el carrito es anónimo), no funciona sin conexión, y no diferencia sucursales.
+Se mantiene la lista del plan funcional: no procesa pagos ni se integra con caja, no gestiona inventario ni stock, no aplica promociones complejas (2x1, combos, descuentos por volumen), no gestiona perfiles de cliente (el carrito se mantiene asociado a `device_id`), no funciona sin conexión, y no diferencia sucursales. El autorregistro solo crea la identidad de acceso.
 
 ### 3.4 Ajustes respecto al plan funcional
 
@@ -137,6 +141,7 @@ Se mantiene la lista del plan funcional: no procesa pagos ni se integra con caja
 | Sesión del carrito sin dueño | Sesión identificada por `device_id` (UUID en localStorage) | Cumple "anónima y temporal" y permite recuperar el carrito si se recarga la página |
 | `foto` como URL o ruta | Imagen en Vercel Blob público; se guarda su URL | URL accesible directamente desde `<img>` |
 | Catálogo sin administración descrita | Se agrega la gestión de productos por un administrador autenticado | Sin catálogo no hay qué consultar; el plan asume que los productos existen |
+| Cliente sin cuenta | Autorregistro básico de clientes mediante Supabase Auth | Ajuste solicitado el 2026-11-27; las cuentas públicas no reciben rol administrativo |
 
 ### 3.5 Decisiones de alcance de esta versión técnica
 
@@ -155,7 +160,7 @@ Se mantiene la lista del plan funcional: no procesa pagos ni se integra con caja
 
 | Actor | Acceso | Puede hacer |
 |---|---|---|
-| Cliente | Público, sin cuenta | Consultar productos, agregar al carrito, ver el total y las alertas, ajustar o vaciar su carrito |
+| Cliente | Cuenta creada mediante `/registro` e inicio de sesión | Consultar productos, agregar al carrito, ver el total y las alertas, ajustar o vaciar su carrito |
 | Administrador | Login existente | Gestionar el catálogo: crear y editar productos, fijar precio actual y precio de etiqueta, subir foto, desactivar |
 | Sistema | Interno | Calcula subtotales y total, evalúa la discrepancia, congela el precio al agregar, cierra sesiones |
 
@@ -163,10 +168,11 @@ Se mantiene la lista del plan funcional: no procesa pagos ni se integra con caja
 |---|:-:|:-:|
 | `/`, `/comprar` | Sí | Sí |
 | `/api/publico/*` | Sí | Sí |
+| `/registro`, `/api/auth/registro` | Sin sesión | Sin sesión |
 | `/admin/*` | No | Sí |
 | `/api/admin/*` | No | Sí |
 
-El carrito del cliente se identifica con `device_id` (UUID en localStorage, `lib/deviceId.ts`). No hay datos personales del cliente: la sesión es anónima.
+El carrito del cliente se identifica con `device_id` (UUID en localStorage, `lib/deviceId.ts`) y no se vincula al correo de la cuenta. El registro solo usa correo y contraseña para autenticación; no crea un perfil de cliente.
 
 ---
 

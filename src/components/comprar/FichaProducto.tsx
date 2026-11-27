@@ -85,7 +85,7 @@ export function FichaProducto({ codigo, alAgregar }: FichaProductoProps) {
   if (!ficha) return null;
 
   return (
-    <Tarjeta className="space-y-4">
+    <Tarjeta className="buy-product-card space-y-4">
       <div className="flex flex-wrap items-start gap-4">
         {ficha.producto.fotoUrl ? (
           <Image

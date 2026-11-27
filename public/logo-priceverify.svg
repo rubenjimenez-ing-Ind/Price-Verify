@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="fondo" x1="13" y1="8" x2="112" y2="122" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#27865C"/>
+      <stop offset="1" stop-color="#104C37"/>
+    </linearGradient>
+    <linearGradient id="bolsa" x1="34" y1="42" x2="91" y2="111" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFDF2"/>
+      <stop offset="1" stop-color="#E9F3DF"/>
+    </linearGradient>
+    <linearGradient id="fruta" x1="40" y1="58" x2="72" y2="91" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFD66B"/>
+      <stop offset="1" stop-color="#F18A2E"/>
+    </linearGradient>
+    <filter id="sombra" x="21" y="23" width="95" height="96" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="3"/>
+    </filter>
+  </defs>
+  <rect width="128" height="128" rx="34" fill="url(#fondo)"/>
+  <circle cx="102" cy="27" r="31" fill="#FFFFFF" fill-opacity=".08"/>
+  <path d="M37 48h56l-5 57H42l-5-57Z" fill="#082F21" fill-opacity=".22" filter="url(#sombra)"/>
+  <path d="M37 46h56l-5 58H42l-5-58Z" fill="url(#bolsa)"/>
+  <path d="M50 49V39c0-9 6-15 15-15s15 6 15 15v10" stroke="#FFFDF2" stroke-width="8" stroke-linecap="round"/>
+  <path d="M54 49V39c0-6 4-10 11-10s11 4 11 10v10" stroke="#176B4D" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="57" cy="70" r="16" fill="url(#fruta)"/>
+  <path d="M58 53c0-6 4-10 10-11-1 6-4 10-10 11Z" fill="#7DBB56"/>
+  <path d="M81 46 106 59 88 93 62 79l19-33Z" fill="#F7C957" stroke="#FFF8DB" stroke-width="3" stroke-linejoin="round"/>
+  <circle cx="87" cy="58" r="3" fill="#99631F"/>
+  <path d="m76 73 6 6 11-13" stroke="#176B4D" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M43 95h42" stroke="#D3E5CB" stroke-width="3" stroke-linecap="round"/>
+</svg>

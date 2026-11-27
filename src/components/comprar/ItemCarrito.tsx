@@ -19,7 +19,7 @@ export function ItemCarrito({
   alEliminar,
 }: ItemCarritoProps) {
   return (
-    <li className="flex gap-3 border-b border-pv-border py-3 last:border-0">
+    <li className="cart-item flex gap-3 border-b border-pv-border py-3 last:border-0">
       {item.fotoUrl ? (
         <Image
           src={item.fotoUrl}
@@ -40,7 +40,11 @@ export function ItemCarrito({
         <p className="text-sm text-pv-text-soft">
           {formatearPesos(item.precioUnitario)} c/u
         </p>
-        <p className="mt-1 font-bold tabular-nums">{formatearPesos(item.subtotal)}</p>
+        <p className="mt-1 font-bold tabular-nums">
+          <span key={item.subtotal} className="cart-subtotal">
+            {formatearPesos(item.subtotal)}
+          </span>
+        </p>
       </div>
       <div className="flex flex-col items-end gap-2">
         <div className="flex items-center gap-1">
@@ -54,7 +58,11 @@ export function ItemCarrito({
           >
             −
           </Boton>
-          <span className="min-w-7 text-center font-bold tabular-nums" aria-label={`Cantidad ${item.cantidad}`}>
+          <span
+            key={item.cantidad}
+            className="cart-quantity min-w-7 text-center font-bold tabular-nums"
+            aria-label={`Cantidad ${item.cantidad}`}
+          >
             {item.cantidad}
           </span>
           <Boton
@@ -72,7 +80,7 @@ export function ItemCarrito({
           type="button"
           disabled={deshabilitado}
           onClick={alEliminar}
-          className="text-sm font-semibold text-pv-danger underline-offset-2 hover:underline disabled:opacity-50"
+          className="cart-remove-button text-sm font-semibold text-pv-danger underline-offset-2 hover:underline disabled:opacity-50"
         >
           Quitar
         </button>

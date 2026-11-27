@@ -1,7 +1,9 @@
 'use client';
 
 import { useEffect, useState, type FormEvent } from 'react';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
+import { AutenticacionPriceVerify } from '@/components/AutenticacionPriceVerify';
 
 export default function LoginPage() {
   const router = useRouter();
@@ -20,6 +22,8 @@ export default function LoginPage() {
 
     if (new URLSearchParams(window.location.search).get('contrasenaRestablecida') === '1') {
       setMensaje('Tu contraseña se restableció. Ya puedes iniciar sesión.');
+    } else if (new URLSearchParams(window.location.search).get('registro') === 'confirmado') {
+      setMensaje('Tu correo fue confirmado. Ya puedes iniciar sesión.');
     }
   }, []);
 
@@ -63,25 +67,20 @@ export default function LoginPage() {
   }
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-slate-950 px-4 py-10 text-white">
-      <section className="w-full max-w-md rounded-2xl border border-slate-800 bg-slate-900 p-6 shadow-2xl shadow-black/20 sm:p-8">
-        <div className="mb-8 text-center">
-          <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-cyan-400 font-bold text-slate-950">
-            PV
-          </div>
-          <p className="text-sm font-semibold uppercase tracking-[0.25em] text-cyan-400">
-            PriceVerify
-          </p>
-          <h1 className="mt-3 text-2xl font-bold tracking-tight sm:text-3xl">Inicia sesión</h1>
-          <p className="mt-2 text-sm text-slate-400">
+    <AutenticacionPriceVerify>
+      <section className="auth-card">
+        <div className="auth-card__heading">
+          <p className="auth-card__eyebrow">Qué bueno tenerte de vuelta</p>
+          <h1>Inicia sesión</h1>
+          <p>
             Accede para consultar y verificar tus precios.
           </p>
-          {mensaje && <p className="mt-4 text-sm text-emerald-400" role="status">{mensaje}</p>}
+          {mensaje && <p className="auth-message auth-message--success" role="status">{mensaje}</p>}
         </div>
 
-        <form className="space-y-5" onSubmit={handleSubmit} noValidate>
+        <form className="auth-form" onSubmit={handleSubmit} noValidate>
           <div>
-            <label htmlFor="email" className="mb-2 block text-sm font-medium text-slate-200">
+            <label htmlFor="email" className="auth-label">
               Correo electrónico
             </label>
             <input
@@ -97,24 +96,20 @@ export default function LoginPage() {
               }}
               aria-invalid={emailError ? 'true' : 'false'}
               aria-describedby={emailError ? 'email-error' : undefined}
-              className="block w-full min-w-0 rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-base text-white outline-none transition placeholder:text-slate-500 focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20"
+              className="auth-input"
               placeholder="tu@correo.com"
             />
-            {emailError && (
-              <p id="email-error" className="mt-2 text-sm text-rose-400">
-                {emailError}
-              </p>
-            )}
+            {emailError && <p id="email-error" className="auth-message auth-message--error">{emailError}</p>}
           </div>
 
           <div>
-            <div className="mb-2 flex items-center justify-between gap-3">
-              <label htmlFor="password" className="text-sm font-medium text-slate-200">
+            <div className="auth-label-row">
+              <label htmlFor="password" className="auth-label">
                 Contraseña
               </label>
               <a
                 href="/recuperar-contrasena"
-                className="text-sm text-cyan-400 transition hover:text-cyan-300"
+                className="auth-link"
               >
                 ¿Olvidaste tu contraseña?
               </a>
@@ -131,25 +126,27 @@ export default function LoginPage() {
               }}
               aria-invalid={passwordError ? 'true' : 'false'}
               aria-describedby={passwordError ? 'password-error' : undefined}
-              className="block w-full min-w-0 rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-base text-white outline-none transition placeholder:text-slate-500 focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20"
+              className="auth-input"
               placeholder="Ingresa tu contraseña"
             />
-            {passwordError && (
-              <p id="password-error" className="mt-2 text-sm text-rose-400">
-                {passwordError}
-              </p>
-            )}
+            {passwordError && <p id="password-error" className="auth-message auth-message--error">{passwordError}</p>}
           </div>
 
           <button
             type="submit"
             disabled={isSubmitting}
-            className="w-full rounded-xl bg-cyan-400 px-4 py-3 font-semibold text-slate-950 transition hover:bg-cyan-300 focus:outline-none focus:ring-2 focus:ring-cyan-300 focus:ring-offset-2 focus:ring-offset-slate-900 disabled:cursor-not-allowed disabled:opacity-60"
+            className="auth-submit"
           >
             {isSubmitting ? 'Entrando...' : 'Iniciar sesión'}
           </button>
         </form>
+        <div className="auth-register">
+          <p>¿Aún no tienes cuenta?</p>
+          <Link href="/registro" className="auth-register__button">
+            Registrarse
+          </Link>
+        </div>
       </section>
-    </main>
+    </AutenticacionPriceVerify>
   );
 }

@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
+import { MarcaPriceVerify } from '@/components/MarcaPriceVerify';
 
 export function AppNavigation() {
   const router = useRouter();
@@ -53,8 +54,9 @@ export function AppNavigation() {
       aria-label="Navegación principal"
       className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 bg-slate-900/70 px-4 py-3 sm:px-6"
     >
-      <Link href="/" className="font-semibold tracking-wide text-cyan-400">
-        PriceVerify
+      <Link href="/" className="inline-flex items-center gap-2 font-semibold tracking-wide text-cyan-400">
+        <MarcaPriceVerify tamano={34} alt="" />
+        <span>PriceVerify</span>
       </Link>
       <div className="flex flex-wrap items-center gap-2 text-sm">
         {error && <span className="text-rose-400" role="alert">{error}</span>}
